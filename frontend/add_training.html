@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodaj trening — Grafik</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Grafik treningów jeździeckich</h1>
+
+        <nav>
+            <a href="index.html">Strona główna</a>
+            <a href="add_training.html">Dodaj trening</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Dodaj trening</h2>
+
+            <form method="post">
+
+                <div>
+                    <label for="trainer">
+                        Trener:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="trainer"
+                        name="trainer"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="horse">
+                        Koń:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="horse"
+                        name="horse"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="time">
+                        Godzina treningu:
+                    </label>
+
+                    <input
+                        type="number"
+                        id="time"
+                        name="time"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="discipline">
+                        Dyscyplina:
+                    </label>
+
+                    <select
+                        id="discipline"
+                        name="discipline"
+                    >
+                        <option value="">
+                            Wybierz dyscyplinę
+                        </option>
+
+                        <option value="dressage">
+                            Ujeżdżenie
+                        </option>
+
+                        <option value="show-jumping">
+                            Skoki przez przeszkody
+                        </option>
+
+                        <option value="flatwork">
+                            Jazda rekreacyjna/podstawy
+                        </option>
+
+                        <option value="other">
+                            Inna
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <p>Miejsce treningu</p>
+
+                    <input
+                        type="radio"
+                        id="indoor"
+                        name="arena"
+                        value="indoor"
+                        checked
+                    >
+
+                    <label for="indoor">
+                        Hala
+                    </label>
+
+                    <input
+                        type="radio"
+                        id="outdoor"
+                        name="arena"
+                        value="outdoor"
+                    >
+
+                    <label for="outdoor">
+                        Plac zewnętrzny
+                    </label>
+                </div>
+
+                <div>
+                    <input
+                        type="checkbox"
+                        id="available"
+                        name="available"
+                        checked
+                    >
+
+                    <label for="available">
+                        Termin wolny
+                    </label>
+                </div>
+
+                <div>
+                    <label for="description">
+                        Uwagi do treningu:
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="6"
+                        cols="50"
+                    ></textarea>
+                </div>
+
+                <div>
+                    <button type="submit">
+                        Dodaj trening
+                    </button>
+
+                    <button type="reset">
+                        Wyczyść formularz
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Rejestr treningów jeździeckich
+        </p>
+    </footer>
+
+</body>
+</html>
