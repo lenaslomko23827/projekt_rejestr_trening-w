@@ -41,7 +41,7 @@
         <section id="search">
     <h2>Wyszukaj trening</h2>
 
-    <form method="get">
+    <form class="search-form" method="get">
         <label for="query">Trener:</label>
 
         <input
@@ -67,7 +67,7 @@
 
         <section id="trainings">
             <h2>Treningi</h2>
-
+    <div class="table-container">
             <table>
                 <thead>
                     <tr>
@@ -93,9 +93,14 @@
                         <td>Karolina Mazurska</td>
                     </tr>
                 </tbody>
+            
             </table>
+        </div>
+        
 
-            <article class="trainer-card">
+
+            <div class="trainer-list">
+            <article class="trainer-card dressage">
                 <h3>Aneta Kowalska</h3>
 
                 <div class="book-info">
@@ -107,7 +112,7 @@
                 </p>
             </article>
 
-            <article class="trainer-card">
+            <article class="trainer-card jumping">
                 <h3>Tomasz Wiśniewski</h3>
 
                
@@ -116,13 +121,14 @@
                 </p>
             </article>
 
-            <article class="trainer-card">
+            <article class="trainer-card mixed">
                 <h3>Karolina Mazurska</h3>
 
                 <p>
                     Łączy szkolenie skokowe z ujeżdżeniowym, dbając o wszechstronny rozwój koni i solidne podstawy techniczne jeźdźców.
                 </p>
             </article>
+            </div>
         </section>
 
         <section id="rules">
