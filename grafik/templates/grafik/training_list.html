@@ -1,0 +1,55 @@
+{% extends "grafik/base.html" %}
+
+
+{% block title %}
+    Treningi — Rejestr treningów jeździeckich
+{% endblock %}
+
+
+{% block content %}
+
+    <section>
+        <h2>Lista treningów</h2>
+
+        <div class="training-list">
+
+            {% for training in trainings %}
+
+               <article class="training-card">
+
+                    <h3>
+                        {{ training.title }}
+                    </h3>
+
+                    <div class="training-info">
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ training.date }}
+                </p>
+
+                <p>
+                    <strong>Trener:</strong>
+                    {{ training.trainer }}
+                </p>
+
+                <p>
+                    <strong>Dostępność:</strong>
+
+                    {% if training.available %}
+                        Dostępny
+                    {% else %}
+                        Niedostępny
+                    {% endif %}
+                </p>
+
+    </div>
+
+</article>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+{% endblock %}

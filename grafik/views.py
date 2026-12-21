@@ -1,22 +1,50 @@
-from django.http import HttpResponse
+from django.shortcuts import render
 
 
 def home(request):
-    return HttpResponse(
-        "<h1>Rejestr treningów jeździeckich</h1>"
-        "<p>Aplikacja Django działa poprawnie.</p>"
-        '<p><a href="/books/">Przejdź do treningów</a></p>'
-    )
+    return render(request, "grafik/home.html")
 
 
 def training_list(request):
-    return HttpResponse(
-        "<h1>Lista treningów</h1>"
-        "<ul>"
-        "<li>Poniedziałek 14.12 - ANteka Kowalska</li>"
-        "<li>Poniedziałek 14.12 - Tomasz Wiśniewski</li>"
-        "<li>Wtorek 15.12 - Karolina Mazurska</li>"
-        "</ul>"
-        '<p><a href="/">Powrót</a></p>'
+    trainings = [
+        {
+            "title": "Trening 1",
+            "date": "Poniedziałek 14.12",
+            "trainer": "Aneta Kowalska",
+            "available": True
+        },
+        {
+            "title": "Trening 2",
+            "date": "Poniedziałek 14.12",
+            "trainer": "Tomasz Wiśniewski",
+            "available": False
+        },
+        {
+            "title": "Trening 3",
+            "date": "Wtorek 15.12",
+            "trainer": "Karolina Mazurska",
+            "available": True
+        }
+    ]
+
+    context = {
+        "trainings": trainings
+    }
+
+    return render(
+        request,
+        "grafik/training_list.html",
+        context,
     )
-# Create your views here.
+
+def trainer_list(request):
+    return render(
+        request,
+        "grafik/trainer_list.html",
+    )
+
+def contact(request):
+    return render(
+        request,
+        "grafik/contact.html",
+    )
