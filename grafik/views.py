@@ -1,34 +1,24 @@
 from django.shortcuts import render
-
+from .models import Training, Trainer
 
 def home(request):
-    return render(request, "grafik/home.html")
+    context = {
+        "trainings_count": Training.objects.count(),
+        "trainers_count": Trainer.objects.count(),
+    }
+
+    return render(
+        request,
+        "grafik/home.html",
+        context,
+    )
 
 
 def training_list(request):
-    trainings = [
-        {
-            "title": "Trening 1",
-            "date": "Poniedziałek 14.12",
-            "trainer": "Aneta Kowalska",
-            "available": True
-        },
-        {
-            "title": "Trening 2",
-            "date": "Poniedziałek 14.12",
-            "trainer": "Tomasz Wiśniewski",
-            "available": False
-        },
-        {
-            "title": "Trening 3",
-            "date": "Wtorek 15.12",
-            "trainer": "Karolina Mazurska",
-            "available": True
-        }
-    ]
+    trainings = Training.objects.all()
 
     context = {
-        "trainings": trainings
+        "trainings": trainings,
     }
 
     return render(
@@ -38,9 +28,16 @@ def training_list(request):
     )
 
 def trainer_list(request):
+    trainers = Trainer.objects.all()
+
+    context = {
+        "trainers": trainers,
+    }
+
     return render(
         request,
         "grafik/trainer_list.html",
+        context,
     )
 
 def contact(request):

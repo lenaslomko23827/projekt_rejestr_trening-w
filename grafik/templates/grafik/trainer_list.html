@@ -11,11 +11,26 @@
     <section>
         <h2>Trenerzy</h2>
 
-        <ul>
-            <li>Aneta Mazurska</li>
-            <li>Tomasz Wiśniewski</li>
-            <li>Karolina Mazurska</li>
-        </ul>
+        <div class="trainer-list">
+
+            {% for trainer in trainers %}
+
+                <article class="trainer-card">
+                    <h3>
+                        {{ trainer.first_name }}
+                        {{ trainer.last_name }}
+                    </h3>
+                </article>
+
+            {% empty %}
+
+                <p>
+                    Brak trenerów do wyświetlenia.
+                </p>
+
+            {% endfor %}
+
+        </div>
     </section>
 
 {% endblock %}
