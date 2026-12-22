@@ -1,0 +1,65 @@
+{% extends "grafik/base.html" %}
+
+
+{% block title %}
+    {{ trainer }} — Grafik
+{% endblock %}
+
+
+{% block content %}
+
+    <section>
+
+        <h2>
+            {{ trainer.first_name }}
+            {{ trainer.last_name }}
+        </h2>
+
+        <h3>Treningi</h3>
+
+        <div class="training-list">
+
+            {% for training in trainer.trainings.all %}
+
+                <article class="training-card">
+
+                    <h4>
+                        {{ training.title }}
+                    </h4>
+
+                    <p>
+                        Rok:
+                        {{ training.date }}
+                    </p>
+
+                    <a
+                        class="button-link"
+                        href="{% url 'training_detail' training.id %}"
+                    >
+                        Szczegóły
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <p>
+                    Ten trener nie ma jeszcze treningów w bazie.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <p>
+            <a
+                class="button-link"
+                href="{% url 'trainer_list' %}"
+            >
+                Powrót do trenerów
+            </a>
+        </p>
+
+    </section>
+
+{% endblock %}

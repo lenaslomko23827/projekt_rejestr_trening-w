@@ -10,7 +10,67 @@
 
     <section>
         <h2>Lista treningów</h2>
+            <form
+    class="search-form"
+    method="get"
+>
 
+    <div>
+        <label for="query">
+            Tytuł:
+        </label>
+
+        <input
+            type="text"
+            id="query"
+            name="query"
+            value="{{ query }}"
+            placeholder="np. Trening skokowy"
+        >
+    </div>
+    <div>
+    <label for="available">
+        Dostępność:
+    </label>
+
+    <select
+        id="available"
+        name="available"
+    >
+        <option value="">
+            Wszystkie
+        </option>
+
+        <option
+            value="yes"
+            {% if available_filter == "yes" %}
+                selected
+            {% endif %}
+        >
+            Dostępny
+        </option>
+
+        <option
+            value="no"
+            {% if available_filter == "no" %}
+                selected
+            {% endif %}
+        >
+            Niedostępny
+        </option>
+    </select>
+</div>
+
+    <button type="submit">
+        Szukaj
+    </button>
+    <a
+        class="button-link"
+        href="{% url 'training_list' %}"
+        >
+        Wyczyść
+    </a>
+</form>
         <div class="training-list">
 
             {% for training in trainings %}
@@ -44,7 +104,12 @@
                 </p>
 
     </div>
-
+    <a
+        class="button-link"
+        href="{% url 'training_detail' training.id %}"
+    >
+        Szczegóły
+    </a>
 </article>
 
             {% endfor %}

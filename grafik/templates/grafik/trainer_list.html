@@ -20,6 +20,12 @@
                         {{ trainer.first_name }}
                         {{ trainer.last_name }}
                     </h3>
+                    <a
+                        class="button-link"
+                        href="{% url 'trainer_detail' trainer.id %}"
+                        >
+                        Szczegóły
+                    </a>
                 </article>
 
             {% empty %}
