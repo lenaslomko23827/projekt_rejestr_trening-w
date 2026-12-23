@@ -12,5 +12,7 @@ urlpatterns = [
     path("trainings/", views.training_list, name="training_list"),
     path("trainers/", views.trainer_list, name="trainer_list"),
     path("contact/", views.contact, name="contact"),
+    path("trainings/add/", views.training_add, name="training_add"),
+    path("trainers/add/", views.trainer_add, name="trainer_add"),
     path("trainers/<int:trainer_id>/", views.trainer_detail, name="trainer_detail"),
 ]

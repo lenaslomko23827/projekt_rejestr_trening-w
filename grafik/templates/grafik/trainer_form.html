@@ -1,0 +1,36 @@
+{% extends "grafik/base.html" %}
+
+
+{% block title %}
+    Dodaj trenera — Grafik
+{% endblock %}
+
+
+{% block content %}
+
+    <section class="form-section">
+
+        <h2>Dodaj trenera</h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Zapisz
+            </button>
+
+            <a
+                class="button-link"
+                href="{% url 'trainer_list' %}"
+            >
+                Anuluj
+            </a>
+
+        </form>
+
+    </section>
+
+{% endblock %}

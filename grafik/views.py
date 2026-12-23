@@ -1,5 +1,8 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from .models import Training, Trainer
+from .forms import TrainingForm, TrainerForm
+
+
 
 def home(request):
     context = {
@@ -105,5 +108,59 @@ def trainer_detail(request, trainer_id):
     return render(
         request,
         "grafik/trainer_detail.html",
+        context,
+    )
+
+def training_add(request):
+
+    if request.method == "POST":
+        form = TrainingForm(
+            request.POST,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "training_list",
+            )
+
+    else:
+        form = TrainingForm()
+
+    context = {
+        "form": form,
+    }
+
+    return render(
+        request,
+        "grafik/training_form.html",
+        context,
+    )
+
+def trainer_add(request):
+
+    if request.method == "POST":
+        form = TrainerForm(
+            request.POST,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "trainer_list",
+            )
+
+    else:
+        form = TrainerForm()
+
+    context = {
+        "form": form,
+    }
+
+    return render(
+        request,
+        "grafik/trainer_form.html",
         context,
     )
