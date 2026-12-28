@@ -10,13 +10,16 @@
 
     <section>
         <h2>Trenerzy</h2>
+            {% if perms.grafik.add_trainer %}
+
             <a
                 class="button-link"
                 href="{% url 'trainer_add' %}"
-                style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
             >
                 Dodaj trenera
             </a>
+
+        {% endif %}
         <div class="trainer-list">
 
             {% for trainer in trainers %}
@@ -26,12 +29,38 @@
                         {{ trainer.first_name }}
                         {{ trainer.last_name }}
                     </h3>
+                    <div class="card-actions">
+
                     <a
                         class="button-link"
                         href="{% url 'trainer_detail' trainer.id %}"
-                        >
+                    >
                         Szczegóły
                     </a>
+
+                    {% if perms.grafik.change_trainer %}
+
+                        <a
+                            class="button-link"
+                            href="{% url 'trainer_edit' trainer.id %}"
+                        >
+                            Edytuj
+                        </a>
+
+                    {% endif %}
+
+                    {% if perms.grafik.delete_trainer %}
+
+                        <a
+                            class="button-link danger-link"
+                            href="{% url 'trainer_delete' trainer.id %}"
+                        >
+                            Usuń
+                        </a>
+
+                    {% endif %}
+
+                </div>
                 </article>
 
             {% empty %}

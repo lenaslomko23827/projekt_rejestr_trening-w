@@ -21,9 +21,11 @@
         <h1>Rejestr treningów jeździeckich</h1>
 
             <nav>
-                <a href="{% url 'home' %}">
-                    Strona główna
-                </a>
+                            <a href="{% url 'home' %}">
+                Strona główna
+            </a>
+
+            {% if user.is_authenticated %}
 
                 <a href="{% url 'training_list' %}">
                     Treningi
@@ -32,10 +34,45 @@
                 <a href="{% url 'trainer_list' %}">
                     Trenerzy
                 </a>
+            {% endif %}
+            <a href="{% url 'contact' %}">
+                Kontakt
+            </a>
+            {% if user.is_authenticated %}
+                {% if perms.auth.add_user %}
 
-                <a href="{% url 'contact' %}">
-                    Kontakt
+                    <a href="{% url 'register' %}">
+                        Utwórz konto jeźdzca
+                    </a>
+
+                {% endif %}
+
+                <span>
+                    Zalogowany:
+                    {{ user.username }}
+                </span>
+
+                <form
+                    class="logout-form"
+                    method="post"
+                    action="{% url 'logout' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit" style="padding: 0px;">
+                        Wyloguj
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    Zaloguj
                 </a>
+
+            {% endif %}
             </nav>
     </header>
 

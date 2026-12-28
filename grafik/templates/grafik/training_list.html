@@ -10,114 +10,129 @@
 
     <section>
         <h2>Lista treningów</h2>
-        <a
-            class="button-link"
-            href="{% url 'training_add' %}"
-            style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
-        >
-            Dodaj trening
-        </a>
-            <form
-    class="search-form"
-    method="get"
->
 
-    <div>
-        <label for="query">
-            Tytuł:
-        </label>
+        {% if perms.grafik.add_training %}
+            <a
+                class="button-link"
+                href="{% url 'training_add' %}"
+            >
+                Dodaj trening
+            </a>
+        {% endif %}
 
-        <input
-            type="text"
-            id="query"
-            name="query"
-            value="{{ query }}"
-            placeholder="np. Trening skokowy"
-        >
-    </div>
-    <div>
-    <label for="available">
-        Dostępność:
-    </label>
+        <form class="search-form" method="get">
+            <div>
+                <label for="query">
+                    Tytuł:
+                </label>
 
-    <select
-        id="available"
-        name="available"
-    >
-        <option value="">
-            Wszystkie
-        </option>
+                <input
+                    type="text"
+                    id="query"
+                    name="query"
+                    value="{{ query }}"
+                    placeholder="np. Trening skokowy"
+                >
+            </div>
 
-        <option
-            value="yes"
-            {% if available_filter == "yes" %}
-                selected
-            {% endif %}
-        >
-            Dostępny
-        </option>
+            <div>
+                <label for="available">
+                    Dostępność:
+                </label>
 
-        <option
-            value="no"
-            {% if available_filter == "no" %}
-                selected
-            {% endif %}
-        >
-            Niedostępny
-        </option>
-    </select>
-</div>
+                <select id="available" name="available">
+                    <option value="">
+                        Wszystkie
+                    </option>
 
-    <button type="submit">
-        Szukaj
-    </button>
-    <a
-        class="button-link"
-        href="{% url 'training_list' %}"
-        >
-        Wyczyść
-    </a>
-</form>
+                    <option
+                        value="yes"
+                        {% if available_filter == "yes" %}
+                            selected
+                        {% endif %}
+                    >
+                        Dostępny
+                    </option>
+
+                    <option
+                        value="no"
+                        {% if available_filter == "no" %}
+                            selected
+                        {% endif %}
+                    >
+                        Niedostępny
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit">
+                Szukaj
+            </button>
+
+            <a class="button-link" href="{% url 'training_list' %}">
+                Wyczyść
+            </a>
+        </form>
+
         <div class="training-list">
 
             {% for training in trainings %}
 
-               <article class="training-card">
+                <article class="training-card">
 
                     <h3>
                         {{ training.title }}
                     </h3>
 
                     <div class="training-info">
+                        <p>
+                            <strong>Data:</strong>
+                            {{ training.date }}
+                        </p>
 
-                <p>
-                    <strong>Date:</strong>
-                    {{ training.date }}
-                </p>
+                        <p>
+                            <strong>Trener:</strong>
+                            {{ training.trainer }}
+                        </p>
 
-                <p>
-                    <strong>Trener:</strong>
-                    {{ training.trainer }}
-                </p>
+                        <p>
+                            <strong>Dostępność:</strong>
+                            {% if training.available %}
+                                Dostępny
+                            {% else %}
+                                Niedostępny
+                            {% endif %}
+                        </p>
+                    </div>
 
-                <p>
-                    <strong>Dostępność:</strong>
+                    <div class="card-actions">
+                        <a
+                            class="button-link"
+                            href="{% url 'training_detail' training.id %}"
+                        >
+                            Szczegóły
+                        </a>
 
-                    {% if training.available %}
-                        Dostępny
-                    {% else %}
-                        Niedostępny
-                    {% endif %}
-                </p>
+                        {% if perms.grafik.change_training %}
+                            <a
+                                class="button-link"
+                                href="{% url 'training_edit' training.id %}"
+                            >
+                                Edytuj
+                            </a>
+                        {% endif %}
 
-    </div>
-    <a
-        class="button-link"
-        href="{% url 'training_detail' training.id %}"
-    >
-        Szczegóły
-    </a>
-</article>
+                        {% if perms.grafik.delete_training %}
+                            <a
+                                class="button-link danger-link"
+                                href="{% url 'training_delete' training.id %}"
+                            >
+                                Usuń
+                            </a>
+                        {% endif %}
+                    </div>
+
+                </article>
 
             {% endfor %}
 

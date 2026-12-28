@@ -56,21 +56,27 @@
             </p>
 
         {% endif %}
+        {% if perms.grafik.change_training %}
 
-        <a
-            class="button-link"
-            href="{% url 'training_edit' training.id %}"
-        >
-            Edytuj
-        </a>
+            <a
+                class="button-link"
+                href="{% url 'training_edit' training.id %}"
+            >
+                Edytuj
+            </a>
 
-        <a
-            class="button-link danger-link"
-            href="{% url 'training_delete' training.id %}"
-        >
-            Usuń
-        </a>
+        {% endif %}
 
+        {% if perms.grafik.delete_training %}
+
+            <a
+                class="button-link danger-link"
+                href="{% url 'training_delete' training.id %}"
+            >
+                Usuń
+            </a>
+
+        {% endif %}
         <p>
             <a
                 class="button-link"
@@ -79,7 +85,7 @@
                 Powrót do listy
             </a>
         </p>
-
+        
     </section>
 
 {% endblock %}

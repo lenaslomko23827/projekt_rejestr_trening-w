@@ -195,3 +195,12 @@ footer {
 .danger-link:hover {
     background-color: #7d2020;
 }
+
+.logout-form {
+    display: inline;
+    margin: 0;
+}
+
+.logout-form button {
+    padding: 8px 12px;
+}

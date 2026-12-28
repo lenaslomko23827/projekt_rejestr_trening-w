@@ -1,8 +1,8 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from .models import Training, Trainer
 from .forms import TrainingForm, TrainerForm
-
-
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required, permission_required
 
 def home(request):
     context = {
@@ -16,7 +16,7 @@ def home(request):
         context,
     )
 
-
+@login_required
 def training_list(request):
     trainings = Training.objects.all().order_by(
         "title",
@@ -59,7 +59,7 @@ def training_list(request):
         context,
     )
 
-
+@login_required
 def trainer_list(request):
     trainers = Trainer.objects.all()
 
@@ -94,7 +94,7 @@ def training_detail(request, training_id):
         "grafik/training_detail.html",
         context,
     )
-
+@login_required
 def trainer_detail(request, trainer_id):
     trainer = get_object_or_404(
         Trainer,
@@ -110,7 +110,13 @@ def trainer_detail(request, trainer_id):
         "grafik/trainer_detail.html",
         context,
     )
-
+@login_required
+@permission_required(
+    "grafik.add_training",
+    raise_exception=True,
+)
+@login_required
+@permission_required("grafik.add_training", raise_exception=True)
 def training_add(request):
 
     if request.method == "POST":
@@ -119,10 +125,11 @@ def training_add(request):
         )
 
         if form.is_valid():
-            form.save()
+            training = form.save()
 
             return redirect(
-                "training_list",
+                "training_detail",
+                training_id=training.id,
             )
 
     else:
@@ -137,7 +144,9 @@ def training_add(request):
         "grafik/training_form.html",
         context,
     )
-
+    
+@login_required
+@permission_required("grafik.add_trainer", raise_exception=True)
 def trainer_add(request):
 
     if request.method == "POST":
@@ -166,6 +175,8 @@ def trainer_add(request):
         context,
     )
 
+@login_required
+@permission_required("grafik.change_training", raise_exception=True)
 def training_edit(request, training_id):
     training = get_object_or_404(
         Training,
@@ -202,6 +213,8 @@ def training_edit(request, training_id):
         context,
     )
 
+@login_required
+@permission_required("grafik.delete_training", raise_exception=True)
 def training_delete(request, training_id):
     training = get_object_or_404(
         Training,
@@ -225,6 +238,8 @@ def training_delete(request, training_id):
         context,
     )
 
+@login_required
+@permission_required("grafik.change_trainer", raise_exception=True)
 def trainer_edit(request, trainer_id):
     trainer = get_object_or_404(
         Trainer,
@@ -260,7 +275,11 @@ def trainer_edit(request, trainer_id):
         "grafik/trainer_form.html",
         context,
     )
-
+@login_required
+@permission_required(
+    ("grafik.delete_trainer",),
+    raise_exception=True,
+)
 def trainer_delete(request, trainer_id):
     trainer = get_object_or_404(
         Trainer,
@@ -281,5 +300,32 @@ def trainer_delete(request, trainer_id):
     return render(
         request,
         "grafik/trainer_confirm_delete.html",
+        context,
+    )
+@login_required
+@permission_required("auth.add_user", raise_exception=True)
+def register(request):
+    if request.method == "POST":
+        form = UserCreationForm(
+            request.POST,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "home",
+            )
+
+    else:
+        form = UserCreationForm()
+
+    context = {
+        "form": form,
+    }
+
+    return render(
+        request,
+        "registration/register.html",
         context,
     )
