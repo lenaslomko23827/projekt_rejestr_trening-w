@@ -2,7 +2,15 @@
 
 
 {% block title %}
-    Dodaj trening — Grafik
+
+    {% if training %}
+        Edytuj {{ training.title }}
+    {% else %}
+        Dodaj trening
+    {% endif %}
+
+    — Rejestr treningów jeździeckich
+
 {% endblock %}
 
 
@@ -10,7 +18,13 @@
 
     <section class="form-section">
 
-        <h2>Dodaj trening</h2>
+        <h2>
+            {% if training %}
+                Edytuj trening
+            {% else %}
+                Dodaj trening
+            {% endif %}
+        </h2>
 
         <form method="post">
 

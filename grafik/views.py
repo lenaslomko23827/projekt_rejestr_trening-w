@@ -146,10 +146,11 @@ def trainer_add(request):
         )
 
         if form.is_valid():
-            form.save()
+            trainer = form.save()
 
             return redirect(
-                "trainer_list",
+                "trainer_detail",
+                trainer_id=trainer.id,
             )
 
     else:
@@ -162,5 +163,123 @@ def trainer_add(request):
     return render(
         request,
         "grafik/trainer_form.html",
+        context,
+    )
+
+def training_edit(request, training_id):
+    training = get_object_or_404(
+        Training,
+        id=training_id,
+    )
+
+    if request.method == "POST":
+        form = TrainingForm(
+            request.POST,
+            instance=training,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "training_detail",
+                training_id=training.id,
+            )
+
+    else:
+        form = TrainingForm(
+            instance=training,
+        )
+
+    context = {
+        "form": form,
+        "training": training,
+    }
+
+    return render(
+        request,
+        "grafik/training_form.html",
+        context,
+    )
+
+def training_delete(request, training_id):
+    training = get_object_or_404(
+        Training,
+        id=training_id,
+    )
+
+    if request.method == "POST":
+        training.delete()
+
+        return redirect(
+            "training_list",
+        )
+
+    context = {
+        "training": training,
+    }
+
+    return render(
+        request,
+        "grafik/training_confirm_delete.html",
+        context,
+    )
+
+def trainer_edit(request, trainer_id):
+    trainer = get_object_or_404(
+        Trainer,
+        id=trainer_id,
+    )
+
+    if request.method == "POST":
+        form = TrainerForm(
+            request.POST,
+            instance=trainer,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "trainer_detail",
+                trainer_id=trainer.id,
+            )
+
+    else:
+        form = TrainerForm(
+            instance=trainer,
+        )
+
+    context = {
+        "form": form,
+        "trainer": trainer,
+    }
+
+    return render(
+        request,
+        "grafik/trainer_form.html",
+        context,
+    )
+
+def trainer_delete(request, trainer_id):
+    trainer = get_object_or_404(
+        Trainer,
+        id=trainer_id,
+    )
+
+    if request.method == "POST":
+        trainer.delete()
+
+        return redirect(
+            "trainer_list",
+        )
+
+    context = {
+        "trainer": trainer,
+    }
+
+    return render(
+        request,
+        "grafik/trainer_confirm_delete.html",
         context,
     )

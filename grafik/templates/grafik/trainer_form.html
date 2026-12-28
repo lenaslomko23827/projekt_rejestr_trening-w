@@ -2,7 +2,15 @@
 
 
 {% block title %}
-    Dodaj trenera — Grafik
+
+    {% if trainer %}
+        Edytuj {{ trainer.first_name }} {{ trainer.last_name }}
+    {% else %}
+        Dodaj trenera
+    {% endif %}
+
+    — Grafik
+
 {% endblock %}
 
 
@@ -10,7 +18,15 @@
 
     <section class="form-section">
 
-        <h2>Dodaj trenera</h2>
+        <h2>
+
+            {% if trainer %}
+                Edytuj trenera
+            {% else %}
+                Dodaj trenera
+            {% endif %}
+
+        </h2>
 
         <form method="post">
 
